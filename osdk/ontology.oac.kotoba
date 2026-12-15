@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0162
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.agronomysupport0162.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0162")
+  (:iri-base "https://itonami.cloud/ns/agronomy-support-0162#")
+
+  (class :agronomy-support-0162/FieldVisit
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/visitId :agronomy-support-0162/operatorId :agronomy-support-0162/scheduledDate :agronomy-support-0162/completedDate :agronomy-support-0162/visitType :agronomy-support-0162/isActive])
+    (:invariant "Every TreatmentApplication must have a linked RegulatoryAssessment with isCompliant=true before approval.")
+    (:meaning "governor"))
+
+  (class :agronomy-support-0162/SoilSample
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/sampleId :agronomy-support-0162/collectionDate :agronomy-support-0162/phLevel :agronomy-support-0162/moistureContent :agronomy-support-0162/nitrogenPpm :agronomy-support-0162/isLabVerified])
+    (:invariant "SoilSample records must be immutable once isLabVerified transitions from false to true.")
+    (:meaning "audit-ledger"))
+
+  (class :agronomy-support-0162/CropAdvisory
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/advisoryId :agronomy-support-0162/issuedDate :agronomy-support-0162/recommendation :agronomy-support-0162/confidenceScore :agronomy-support-0162/isAcknowledged])
+    (:invariant "CropAdvisory confidenceScore must be within [0.0, 1.0] and sourceVisit must be completed.")
+    (:meaning "telemetry"))
+
+  (class :agronomy-support-0162/TreatmentApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/applicationId :agronomy-support-0162/appliedDate :agronomy-support-0162/productCode :agronomy-support-0162/applicationRateHa :agronomy-support-0162/areaHectares :agronomy-support-0162/isApproved])
+    (:invariant "TreatmentApplication applicationRateHa must not exceed the maximum permitted by the linked RegulatoryAssessment.")
+    (:meaning "invariant"))
+
+  (class :agronomy-support-0162/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/assessmentId :agronomy-support-0162/jurisdictionCode :agronomy-support-0162/assessmentDate :agronomy-support-0162/bufferZoneMeters :agronomy-support-0162/isCompliant :agronomy-support-0162/riskLevel])
+    (:invariant "OperatorProfile isCertified must be true before any FieldVisit can be assigned to the operator.")
+    (:meaning "identity"))
+
+  (class :agronomy-support-0162/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:agronomy-support-0162/DomainGovernedArtifact])
+    (:primary-key :agronomy-support-0162/entityId)
+    (:required [:agronomy-support-0162/entityId :agronomy-support-0162/operatorId :agronomy-support-0162/displayName :agronomy-support-0162/registeredDate :agronomy-support-0162/jurisdictions :agronomy-support-0162/totalVisits :agronomy-support-0162/isCertified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered agronomy operator with identity, credentials, and jurisdictional authorization."))
+
+  (relation :agronomy-support-0162/visitConductsSample
+    (:from :agronomy-support-0162/FieldVisit)
+    (:to :agronomy-support-0162/SoilSample)
+    (:foreign-key :agronomy-support-0162/entityId))
+
+  (relation :agronomy-support-0162/visitTriggersAdvisory
+    (:from :agronomy-support-0162/FieldVisit)
+    (:to :agronomy-support-0162/CropAdvisory)
+    (:foreign-key :agronomy-support-0162/entityId))
+
+  (relation :agronomy-support-0162/advisoryInformsTreatment
+    (:from :agronomy-support-0162/CropAdvisory)
+    (:to :agronomy-support-0162/TreatmentApplication)
+    (:foreign-key :agronomy-support-0162/entityId))
+
+  (relation :agronomy-support-0162/treatmentRequiresAssessment
+    (:from :agronomy-support-0162/TreatmentApplication)
+    (:to :agronomy-support-0162/RegulatoryAssessment)
+    (:foreign-key :agronomy-support-0162/entityId))
+
+  (relation :agronomy-support-0162/operatorConductsVisit
+    (:from :agronomy-support-0162/OperatorProfile)
+    (:to :agronomy-support-0162/FieldVisit)
+    (:foreign-key :agronomy-support-0162/entityId))
+
+  (action :agronomy-support-0162/register-field-visit
+    (:target :agronomy-support-0162/FieldVisit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new field visit record for a scheduled scouting, sampling, or treatment trip."))
+
+  (action :agronomy-support-0162/collect-soil-sample
+    (:target :agronomy-support-0162/SoilSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new soil sample with field measurements during an active visit."))
+
+  (action :agronomy-support-0162/issue-crop-advisory
+    (:target :agronomy-support-0162/CropAdvisory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate and issue an agronomic advisory recommendation based on visit findings."))
+
+  (action :agronomy-support-0162/approve-treatment-application
+    (:target :agronomy-support-0162/TreatmentApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or reject a proposed targeted treatment application after regulatory review."))
+
+  (action :agronomy-support-0162/certify-operator-profile
+    (:target :agronomy-support-0162/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update an operator's certification status and jurisdictional authorizations."))
+
+)
