@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace collectSoilSample {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    collectionDate: {
-      displayName: 'CollectionDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +29,17 @@ export namespace collectSoilSample {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,32 +53,32 @@ export namespace collectSoilSample {
       nullable: false;
       type: 'string';
     };
-    isLabVerified: {
-      displayName: 'IsLabVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    moistureContent: {
-      displayName: 'MoistureContent';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    nitrogenPpm: {
-      displayName: 'NitrogenPpm';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    phLevel: {
-      displayName: 'PhLevel';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    sampleId: {
-      displayName: 'SampleId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace collectSoilSample {
   };
 
   /**
-   * Record a new soil sample with field measurements during an active visit.
+   * Record a verified crosswalk edge from ISIC-0162.
    */
   export interface Params {
-    readonly collectionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLabVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly moistureContent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nitrogenPpm?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phLevel: ActionParam.PrimitiveType<'double'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sampleId: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace collectSoilSample {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new soil sample with field measurements during an active visit.
+     * Record a verified crosswalk edge from ISIC-0162.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: collectSoilSample.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<collectSoilSample.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a new soil sample with field measurements during an active visit.
+ * Record a verified crosswalk edge from ISIC-0162.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} collectionDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isLabVerified]
- * @param {ActionParam.PrimitiveType<"double">} [moistureContent]
- * @param {ActionParam.PrimitiveType<"integer">} [nitrogenPpm]
- * @param {ActionParam.PrimitiveType<"double">} phLevel
- * @param {ActionParam.PrimitiveType<"string">} sampleId
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface collectSoilSample extends ActionDefinition<collectSoilSample.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'collectSoilSample';
-    description: 'Record a new soil sample with field measurements during an active visit.';
-    displayName: 'Collect Soil Sample';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0162.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      SoilSample: {
+      Isic0162CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: collectSoilSample.ParamsDefinition;
-    rid: 'ri.action.collect-soil-sample';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'collect-soil-sample';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: collectSoilSample.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'collectSoilSample';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'collect-soil-sample';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const collectSoilSample: collectSoilSample = {
-  apiName: 'collectSoilSample',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'collect-soil-sample',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0162" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-016-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.agronomysupport0162" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0162" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0162" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Agronomy Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 0162 agronomy support operations covering soil and crop scouting, advisory, and targeted treatment for smallholders." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/agronomy-support-0162-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0162 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0162: cloud-itonami-isic-0162" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0162ToRepositoryAnchor",
+    "fromObject": "Isic0162SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0162ToCanonicalParent",
+    "fromObject": "Isic0162SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0162-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FieldVisit": "entityId",
-  "SoilSample": "entityId",
-  "CropAdvisory": "entityId",
-  "TreatmentApplication": "entityId",
-  "RegulatoryAssessment": "entityId",
-  "OperatorProfile": "entityId"
+  "Isic0162SchemeEntry": "schemeEntryId",
+  "Isic0162ConceptNode": "conceptNodeId",
+  "Isic0162CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0162Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-field-visit": {
-    "objectType": "FieldVisit",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0162SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "collect-soil-sample": {
-    "objectType": "SoilSample",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic0162ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "issue-crop-advisory": {
-    "objectType": "CropAdvisory",
-    "primaryKey": "entityId"
-  },
-  "approve-treatment-application": {
-    "objectType": "TreatmentApplication",
-    "primaryKey": "entityId"
-  },
-  "certify-operator-profile": {
-    "objectType": "OperatorProfile",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0162CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

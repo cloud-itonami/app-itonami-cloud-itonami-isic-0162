@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldVisit } from './FieldVisit.js';
+import type { Isic0162ConceptNode } from './Isic0162ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SoilSample {
+export namespace Isic0162CrosswalkEdge {
   export type PropertyKeys =
-    | 'collectionDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLabVerified'
-    | 'moistureContent'
-    | 'nitrogenPpm'
-    | 'phLevel'
-    | 'sampleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingVisit: $SingleLinkAccessor<FieldVisit>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0162ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace SoilSample {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace SoilSample {
     /**
      *   property status: active
      *
-     *   display name: 'IsLabVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isLabVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoistureContent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly moistureContent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NitrogenPpm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nitrogenPpm: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly phLevel: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sampleId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace SoilSample {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SoilSample, SoilSample.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0162CrosswalkEdge, Isic0162CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SoilSample.Props = keyof SoilSample.Props,
-  > = $Osdk.Instance<SoilSample, OPTIONS, K>;
+    K extends keyof Isic0162CrosswalkEdge.Props = keyof Isic0162CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0162CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SoilSample.Props = keyof SoilSample.Props,
+    K extends keyof Isic0162CrosswalkEdge.Props = keyof Isic0162CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SoilSample extends $ObjectTypeDefinition {
+export interface Isic0162CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SoilSample';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0162CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SoilSample.ObjectSet;
-    props: SoilSample.Props;
-    linksType: SoilSample.Links;
-    strictProps: SoilSample.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SoilSample';
-    description: 'A physical soil sample collected during a field visit for laboratory or field analysis.';
-    displayName: 'Soil Sample';
+    objectSet: Isic0162CrosswalkEdge.ObjectSet;
+    props: Isic0162CrosswalkEdge.Props;
+    linksType: Isic0162CrosswalkEdge.Links;
+    strictProps: Isic0162CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0162CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0162 concepts to external registries.';
+    displayName: 'ISIC-0162 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface SoilSample extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingVisit: $ObjectMetadata.Link<FieldVisit, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0162ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CollectionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      collectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface SoilSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface SoilSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLabVerified'
+       *   display name: 'MappingRelation'
        */
-      isLabVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoistureContent'
+       *   display name: 'OntologyVerificationState'
        */
-      moistureContent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NitrogenPpm'
+       *   display name: 'RepositoryAnchorId'
        */
-      nitrogenPpm: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhLevel'
+       *   display name: 'TargetConceptCode'
        */
-      phLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleId'
+       *   display name: 'TargetSchemeCode'
        */
-      sampleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface SoilSample extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SoilSample';
+    rid: 'ri.Isic0162CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SoilSample = {
+export const Isic0162CrosswalkEdge = {
   type: 'object',
-  apiName: 'SoilSample',
+  apiName: 'Isic0162CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SoilSample',
+    rid: 'ri.Isic0162CrosswalkEdge',
   },
-} satisfies SoilSample & { internalDoNotUseMetadata: { rid: string } } as SoilSample;
+} satisfies Isic0162CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0162CrosswalkEdge;
