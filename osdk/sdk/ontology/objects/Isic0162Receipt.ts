@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldVisit } from './FieldVisit.js';
-import type { TreatmentApplication } from './TreatmentApplication.js';
+import type { Isic0162SchemeEntry } from './Isic0162SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CropAdvisory {
+export namespace Isic0162Receipt {
   export type PropertyKeys =
-    | 'advisoryId'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcknowledged'
-    | 'issuedDate'
-    | 'recommendation'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly resultingTreatments: TreatmentApplication.ObjectSet;
-    readonly sourceVisit: $SingleLinkAccessor<FieldVisit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0162SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisoryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisoryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceScore'
-     */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace CropAdvisory {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace CropAdvisory {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedDate'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Recommendation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recommendation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace CropAdvisory {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CropAdvisory, CropAdvisory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0162Receipt, Isic0162Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropAdvisory.Props = keyof CropAdvisory.Props,
-  > = $Osdk.Instance<CropAdvisory, OPTIONS, K>;
+    K extends keyof Isic0162Receipt.Props = keyof Isic0162Receipt.Props,
+  > = $Osdk.Instance<Isic0162Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropAdvisory.Props = keyof CropAdvisory.Props,
+    K extends keyof Isic0162Receipt.Props = keyof Isic0162Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CropAdvisory extends $ObjectTypeDefinition {
+export interface Isic0162Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CropAdvisory';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0162Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CropAdvisory.ObjectSet;
-    props: CropAdvisory.Props;
-    linksType: CropAdvisory.Links;
-    strictProps: CropAdvisory.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CropAdvisory';
-    description: 'An advisory recommendation issued to a smallholder regarding crop management practices.';
-    displayName: 'Crop Advisory';
+    objectSet: Isic0162Receipt.ObjectSet;
+    props: Isic0162Receipt.Props;
+    linksType: Isic0162Receipt.Links;
+    strictProps: Isic0162Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0162Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0162.';
+    displayName: 'ISIC-0162 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface CropAdvisory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      resultingTreatments: $ObjectMetadata.Link<TreatmentApplication, true>;
-      sourceVisit: $ObjectMetadata.Link<FieldVisit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0162SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisoryId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisoryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceScore'
-       */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface CropAdvisory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface CropAdvisory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
+       *   display name: 'OntologyVerificationState'
        */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedDate'
+       *   display name: 'ReceiptId'
        */
-      issuedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Recommendation'
+       *   display name: 'RepositoryAnchorId'
        */
-      recommendation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface CropAdvisory extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CropAdvisory';
+    rid: 'ri.Isic0162Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CropAdvisory = {
+export const Isic0162Receipt = {
   type: 'object',
-  apiName: 'CropAdvisory',
+  apiName: 'Isic0162Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CropAdvisory',
+    rid: 'ri.Isic0162Receipt',
   },
-} satisfies CropAdvisory & { internalDoNotUseMetadata: { rid: string } } as CropAdvisory;
+} satisfies Isic0162Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0162Receipt;

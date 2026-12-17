@@ -1,6 +1,6 @@
-export { CropAdvisory } from './objects/CropAdvisory.js';
-export { FieldVisit } from './objects/FieldVisit.js';
-export { OperatorProfile } from './objects/OperatorProfile.js';
-export { RegulatoryAssessment } from './objects/RegulatoryAssessment.js';
-export { SoilSample } from './objects/SoilSample.js';
-export { TreatmentApplication } from './objects/TreatmentApplication.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic0162ConceptNode } from './objects/Isic0162ConceptNode.js';
+export { Isic0162CrosswalkEdge } from './objects/Isic0162CrosswalkEdge.js';
+export { Isic0162Receipt } from './objects/Isic0162Receipt.js';
+export { Isic0162SchemeEntry } from './objects/Isic0162SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

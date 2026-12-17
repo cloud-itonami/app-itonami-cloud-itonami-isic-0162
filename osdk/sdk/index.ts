@@ -1,22 +1,16 @@
-export {
-  approveTreatmentApplication,
-  certifyOperatorProfile,
-  collectSoilSample,
-  issueCropAdvisory,
-  registerFieldVisit,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CropAdvisory,
-  FieldVisit,
-  OperatorProfile,
-  RegulatoryAssessment,
-  SoilSample,
-  TreatmentApplication,
+  RepositoryAnchor,
+  Isic0162ConceptNode,
+  Isic0162CrosswalkEdge,
+  Isic0162Receipt,
+  Isic0162SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
